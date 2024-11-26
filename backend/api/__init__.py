@@ -9,13 +9,17 @@ from .services.auth import auth_bp
 from .services.analytics import analytics_bp
 from .services.ai_integration import ai_integration_bp
 from .services.interview import interview_bp
+from .services.invitation import invitation_bp
+from .services.product import product_bp
 
 # Add blueprints here to be registered
 blueprints = [
     auth_bp,
     analytics_bp,
     ai_integration_bp,
-    interview_bp
+    interview_bp,
+    invitation_bp,
+    product_bp
 ]
 
 
