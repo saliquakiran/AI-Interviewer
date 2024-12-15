@@ -1,3 +1,5 @@
-from .routes import invitation_bp
+from flask import Blueprint
 
-__all__ = ['invitation_bp']
+invitation_bp = Blueprint('invitation', __name__, url_prefix='/invitation')
+
+from . import routes
