@@ -1,7 +1,6 @@
 # AI Interview Platform Backend
 
-A Flask-based backend service that powers an AI-driven interview platform. This system facilitates automated interviews, user management, and AI-powered analytics.
-Demo Video: https://www.loom.com/share/fe7175954d924d62be659587a5b3cf27?sid=6c6ec4b7-d65e-4195-894f-db882ca1d56f
+A Flask-based backend service that powers an AI-driven interview platform. This system facilitates automated interviews, user management, and AI-powered analytics. [Demo Video](https://www.loom.com/share/fe7175954d924d62be659587a5b3cf27?sid=6c6ec4b7-d65e-4195-894f-db882ca1d56f)
 
 ## Features
 
@@ -63,28 +62,46 @@ backend/
 
 ## Setup and Installation
 
-1. Install dependencies:
+1. Clone the repo
+```python
+git clone https://github.com/minerva-university/cs162-ai-interviewer
+cd cs162-ai-interviewer/backend
+```
+
+2. Create and activate a virtual environment (recommended)
+```python
+python -m venv venv
+source venv/bin/activate  # On macOS/Linux
+venv\Scripts\activate     # On Windows
+```
+
+3. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Set up environment variables in `.env`:
+4. Set up environment variables in `.env`:
 ```env
 DATABASE_URI=sqlite:///app.db
 SECRET_KEY=your-secret-key
 JWT_SECRET_KEY=your-jwt-secret
+JWT_REFRESH_SECRET_KEY=your-jwt-refresh-secret-key
 SENDGRID_API_KEY=your-sendgrid-key
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 GEMINI_API_KEY=your-gemini-api-key
 ```
+You can run the file `generate_keys.py` in the scripts folder to generate the secret keys for JWT. To generate the API keys for Google Authentication, Sendgrid, and Gemini, please follow these official tutorials:
+- [Google OAuth 2.0](https://support.google.com/googleapi/answer/6158849?hl=en)
+- [SendGrid Gmail Sending](https://sendgrid.com/en-us/solutions/email-api)
+- [Gemini API](https://ai.google.dev/gemini-api/docs/api-key)
 
-3. Initialize the database:
+5. Initialize the database:
 ```bash
 python reset_db.py
 ```
 
-4. Run the application:
+6. Run the application:
 ```bash
 python run.py
 ```
@@ -138,27 +155,27 @@ Real-time features are implemented using Flask-SocketIO:
 
 The backend system is designed with robust testing:
 
-1. Model Testing:
+**1. Model Testing**
 - Validates the behavior of all database models.
 - Includes tests for field constraints, default values, relationships, and utility methods.
 
-2. Service Testing:
+**2. Service Testing**
 - Covers business logic implemented in the services/ package.
 - Tests the functionality of services such as interview creation, question management, response analysis, and AI-powered features.
 
-3. Template Testing:
+**3. Template Testing**
 - Ensures HTML templates render properly with the expected content.
 - Includes both static elements and dynamic content based on session states and data.
 
-4. API Testing:
+**4. API Testing**
 - Tests all RESTful API endpoints for correctness, including authentication, interview management, product handling, and invitation generation.
 - Verifies status codes, response structures, and error handling.
 
-5. WebSocket Testing:
+**5. WebSocket Testing**
 - Covers real-time features such as connection handling and message synchronization using Flask-SocketIO.
 - Ensures WebSocket events like connect, disconnect, and user_response are handled without errors and trigger appropriate server-side actions.
 
-6. Error Handling Testing:
+**6. Error Handling Testing**
 - Validates custom error classes and ensures standardized responses are returned for common issues like invalid input, authentication failures, and missing resources.
 
 ## Testing Setup
@@ -172,8 +189,11 @@ python -m unittest discover -s tests -p "test_*.py"
 ## Error Codes
 
 Common error codes returned by the API:
-- `AUTH_ERROR`: Authentication related errors
+- `AUTH_ERROR`: Authentication-related errors
 - `INVALID_REQUEST`: Invalid input data
 - `NOT_FOUND`: Resource not found
 - `INTERACTION_ERROR`: AI interaction failures
 - `CONFIG_ERROR`: Configuration issues
+
+## Future Plans
+Implement the frontend using React to follow the industry standards and improve loading time by loading only components instead of the whole page.
