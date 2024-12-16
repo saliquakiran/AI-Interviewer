@@ -4,6 +4,7 @@ class Config:
     DEBUG = True
     SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URI', 'sqlite:///app.db')
     SECRET_KEY = os.getenv('SECRET_KEY', 'dev-key-for-testing')
+    TESTING = True
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'secret_key')
     JWT_REFRESH_SECRET_KEY = os.getenv('JWT_REFRESH_SECRET', 'refresh_secret_key')
     SWAGGER_URL = '/docs'
