@@ -29,7 +29,6 @@ A Flask-based backend service that powers an AI-driven interview platform. This 
 - **Analytics**
   - Interview response analysis
   - AI-powered insights
-  - Performance metrics tracking
 
 - **AI Integration**
   - Google Gemini Pro integration
@@ -50,7 +49,7 @@ A Flask-based backend service that powers an AI-driven interview platform. This 
 
 ```
 backend/
-├── api/                    # Main application package
+├── api/                   # Main application package
 │   ├── models/            # Database models
 │   ├── services/          # Business logic and routes
 │   ├── templates/         # HTML templates
@@ -58,7 +57,7 @@ backend/
 │   └── utils/             # Utility functions
 ├── migrations/            # Database migrations
 ├── tests/                 # Test suite
-└── config.py             # Configuration settings
+└── config.py              # Configuration settings
 ```
 
 ## Setup and Installation
@@ -136,10 +135,7 @@ Real-time features are implemented using Flask-SocketIO:
 
 ## Testing
 
-Run tests using:
-```bash
-pytest tests/
-```
+To be updated
 
 ## Error Codes
 
