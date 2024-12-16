@@ -1,7 +1,7 @@
 # backend/tests/api/services/test_invitation/test_logic.py
 import unittest
 from unittest.mock import patch, MagicMock
-from api.services.invitations.logic import InvitationService, InvitationError
+from api.services.invitation.logic import InvitationService, InvitationError
 from api.models.invitations.invitation import Invitation
 from api.models.interviews.participant import Participant
 from api.models.interviews.interview import Interview

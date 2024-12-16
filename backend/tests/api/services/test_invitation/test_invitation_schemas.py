@@ -1,7 +1,7 @@
 # backend/tests/api/services/test_invitation/test_schemas.py
 import unittest
 from marshmallow.exceptions import ValidationError
-from api.services.invitations.schemas import InvitationSchema, ParticipantSchema
+from api.services.invitation.schemas import InvitationSchema, ParticipantSchema
 from datetime import datetime, timezone
 
 
