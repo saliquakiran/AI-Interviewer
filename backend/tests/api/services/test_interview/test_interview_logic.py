@@ -1,7 +1,7 @@
 # backend/tests/api/services/test_interview/test_logic.py
 import unittest
 from unittest.mock import patch, MagicMock
-from api.services.interviews.logic import InterviewService, InterviewError
+from api.services.interview.logic import InterviewService, InterviewError
 from api.models.interviews.interview import Interview
 from api.models.interviews.question import Question
 from api.models.interviews.participant import Participant

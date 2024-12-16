@@ -1,7 +1,7 @@
 # backend/tests/api/services/test_interview/test_schemas.py
 import unittest
 from marshmallow.exceptions import ValidationError
-from api.services.interviews.schemas import InterviewSchema, QuestionSchema
+from api.services.interview.schemas import InterviewSchema, QuestionSchema
 
 
 class TestInterviewSchema(unittest.TestCase):

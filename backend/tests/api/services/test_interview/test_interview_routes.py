@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch, MagicMock
 from flask import Flask, session, jsonify
-from api.services.interviews.routes import interview_bp, interview_service
+from api.services.interview.routes import interview_bp
 
 
 class TestInterviewRoutes(unittest.TestCase):
