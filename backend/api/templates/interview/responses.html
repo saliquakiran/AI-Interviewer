@@ -84,55 +84,57 @@ block content %}
 
       // Format the analysis results
       const formattedHtml = `
-        <div class="bg-gray-50 rounded-lg p-6">
-          <!-- Summary Section -->
-          <div class="mb-6">
-            <h4 class="text-lg font-medium text-gray-900 mb-2">Key Insights</h4>
-            <p class="text-gray-700">${data.summary}</p>
-          </div>
-
-          <!-- Key Themes Section -->
-          <div class="mb-6">
-            <h4 class="text-lg font-medium text-gray-900 mb-2">Key Themes</h4>
-            <div class="flex flex-wrap gap-2">
-              ${data.key_themes
-                .map(
-                  (theme) => `
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800">
-                  ${theme}
-                </span>
-              `
-                )
-                .join("")}
-            </div>
-          </div>
-
-          <!-- Sentiment Section -->
-          <div>
-            <h4 class="text-lg font-medium text-gray-900 mb-2">Sentiment Analysis</h4>
-            <div class="bg-white rounded-lg p-4 border border-gray-200">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-gray-600">Overall Sentiment:</span>
-                <span class="${getSentimentColor(
-                  data.sentiment.overall.score
-                )} font-medium">
-                  ${formatSentimentScore(data.sentiment.overall.score)}
-                </span>
+            <div class="bg-gray-50 rounded-lg p-6">
+              <!-- Summary Section -->
+              <div class="mb-6">
+                <h4 class="text-lg font-medium text-gray-900 mb-2">Key Insights</h4>
+                <p class="text-gray-700">${data.summary}</p>
               </div>
-              <p class="text-gray-700">${data.sentiment.overall.explanation}</p>
+    
+              <!-- Key Themes Section -->
+              <div class="mb-6">
+                <h4 class="text-lg font-medium text-gray-900 mb-2">Key Themes</h4>
+                <div class="flex flex-wrap gap-2">
+                  ${data.key_themes
+                    .map(
+                      (theme) => `
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800">
+                      ${theme}
+                    </span>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+    
+              <!-- Sentiment Section -->
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2">Sentiment Analysis</h4>
+                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-600">Overall Sentiment:</span>
+                    <span class="${getSentimentColor(
+                      data.sentiment.overall.score
+                    )} font-medium">
+                      ${formatSentimentScore(data.sentiment.overall.score)}
+                    </span>
+                  </div>
+                  <p class="text-gray-700">${
+                    data.sentiment.overall.explanation
+                  }</p>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      `;
+          `;
 
       analysisContent.innerHTML = formattedHtml;
     } catch (error) {
       console.error("Error analyzing responses:", error);
       analysisContent.innerHTML = `
-        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p class="text-red-800">Error analyzing responses. Please try again later.</p>
-        </div>
-      `;
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+              <p class="text-red-800">Error analyzing responses. Please try again later.</p>
+            </div>
+          `;
     } finally {
       button.disabled = false;
       button.textContent = "Analyze Responses";

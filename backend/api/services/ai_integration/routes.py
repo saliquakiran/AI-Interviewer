@@ -26,10 +26,13 @@ def process_interaction(interview_id):
                 'code': 'INVALID_REQUEST'
             }), 400
 
+        product_context = data.get('product_context')
         result = ai_service.process_response(
             interview_id,
             question_text,
-            response_text
+            response_text,
+            follow_up_count=data.get('follow_up_count', 0),
+            product_context=product_context
         )
         
         return jsonify(result)

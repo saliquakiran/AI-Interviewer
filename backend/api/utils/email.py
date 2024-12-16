@@ -176,3 +176,33 @@ class EmailService:
         except Exception as e:
             current_app.logger.error(f"Error in batch email sending: {str(e)}")
             return {invitation['email']: False for invitation in invitations}
+            
+    def send_password_reset_email(self, user_email: str, reset_token: str) -> bool:
+        """Send a password reset email to the user."""
+        reset_url = url_for('auth.reset_password',
+                           token=reset_token,
+                           _external=True)
+        
+        html_content = f"""
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2>Reset Your Password</h2>
+            <p>Click the button below to reset your password:</p>
+            <a href="{reset_url}" 
+               style="display: inline-block; padding: 10px 20px; 
+                      background-color: #007bff; color: white; 
+                      text-decoration: none; border-radius: 5px;">
+                Reset Password
+            </a>
+            <p>Or copy and paste this link into your browser:</p>
+            <p>{reset_url}</p>
+            <p>This reset link will expire in 24 hours.</p>
+            <p>If you didn't request this reset, please ignore this email.</p>
+        </div>
+        """
+        
+        return self.send_email(
+            to_email=user_email,
+            subject="Reset Your Password",
+            html_content=html_content
+        )
+

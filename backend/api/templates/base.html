@@ -23,6 +23,11 @@
           <div class="flex items-center space-x-4">
             {% if 'user_id' in session %}
             <a
+              href="{{ url_for('product.portal') }}"
+              class="text-gray-700 hover:text-gray-900"
+              >Products</a
+            >
+            <a
               href="{{ url_for('auth.profile') }}"
               class="text-gray-700 hover:text-gray-900"
               >Profile</a

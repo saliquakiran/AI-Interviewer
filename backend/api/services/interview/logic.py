@@ -315,6 +315,32 @@ class InterviewService:
                 "QUESTION_FETCH_ERROR"
             )
             
+    def get_interview_stats(self, interview_id: str) -> Dict:
+        """Get overall statistics for an interview."""
+        try:
+            # Get counts from database
+            participant_count = Participant.query.join(Response).filter(
+                Response.question_id == Question.question_id,
+                Question.interview_id == interview_id
+            ).distinct().count()
+            
+            question_count = Question.query.filter_by(
+                interview_id=interview_id
+            ).count()
+            
+            response_count = Response.query.join(Question).filter(
+                Question.interview_id == interview_id
+            ).count()
+            
+            return {
+                'participant_count': participant_count,
+                'question_count': question_count,
+                'response_count': response_count
+            }
+        except Exception as e:
+            logger.error(f"Error getting interview stats: {str(e)}")
+            raise InterviewError("Failed to get interview statistics", "STATS_FETCH_ERROR")
+
     def get_interview_responses(self, interview_id: str) -> Dict:
         """Retrieve all responses for an interview grouped by question."""
         try:
