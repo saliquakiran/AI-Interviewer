@@ -1,7 +1,7 @@
 # backend/tests/api/models/test_agent/test_conversation.py
 import unittest
 from datetime import datetime
-from api.models.conversation import Conversation
+from api.models.agent.conversation import Conversation
 from api.extensions import db
 import uuid
 
