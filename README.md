@@ -59,7 +59,102 @@ backend/
 ├── tests/                 # Test suite
 └── config.py              # Configuration settings
 ```
-
+```
+backend/
+├── api/
+│   ├── models/
+│   │   ├── agent/
+│   │   │   ├── __init__.py
+│   │   │   └── conversation.py
+│   │   ├── interviews/
+│   │   │   ├── __init__.py
+│   │   │   ├── interview.py
+│   │   │   ├── participant.py
+│   │   │   └── question.py
+│   │   ├── invitations/
+│   │   │   ├── __init__.py
+│   │   │   └── invitation.py
+│   │   ├── products/
+│   │   │   ├── __init__.py
+│   │   │   └── product.py
+│   │   ├── responses/
+│   │   │   ├── __init__.py
+│   │   │   └── response.py
+│   │   ├── users/
+│   │   │   ├── __init__.py
+│   │   │   └── user.py
+│   │   ├── __init__.py
+│   │   └── base.py
+│   ├── services/
+│   │   ├── ai_integration/
+│   │   │   ├── __init__.py
+│   │   │   ├── logic.py
+│   │   │   ├── routes.py
+│   │   │   ├── schemas.py
+│   │   │   └── websocket.py
+│   │   ├── analytics/
+│   │   │   ├── __init__.py
+│   │   │   ├── logic.py
+│   │   │   ├── routes.py
+│   │   │   └── schemas.py
+│   │   ├── auth/
+│   │   │   ├── __init__.py
+│   │   │   ├── logic.py
+│   │   │   ├── routes.py
+│   │   │   └── schemas.py
+│   │   ├── interview/
+│   │   │   ├── __init__.py
+│   │   │   ├── logic.py
+│   │   │   ├── routes.py
+│   │   │   └── schemas.py
+│   │   ├── invitation/
+│   │   │   ├── __init__.py
+│   │   │   ├── logic.py
+│   │   │   ├── routes.py
+│   │   │   └── schemas.py
+│   │   └── product/
+│   │       ├── __init__.py
+│   │       ├── logic.py
+│   │       ├── routes.py
+│   │       └── schemas.py
+│   ├── static/
+│   │   └── swagger.yaml
+│   ├── templates/
+│   │   ├── auth/
+│   │   │   ├── forgot_password.html
+│   │   │   ├── login.html
+│   │   │   ├── profile.html
+│   │   │   ├── register.html
+│   │   │   └── reset_password.html
+│   │   ├── interview/
+│   │   │   ├── participate.html
+│   │   │   ├── portal.html
+│   │   │   ├── questions.html
+│   │   │   └── responses.html
+│   │   ├── invitation/
+│   │   │   └── manage.html
+│   │   ├── product/
+│   │   │   ├── create.html
+│   │   │   ├── edit.html
+│   │   │   └── portal.html
+│   │   ├── base.html
+│   │   └── index.html
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   └── email.py
+│   ├── __init__.py
+│   ├── errors.py
+│   └── extensions.py
+├── migrations/
+├── tests/
+├── .env
+├── .gitignore
+├── README.md
+├── config.py
+├── requirements.txt
+├── reset_db.py
+└── run.py
+```
 ## Setup and Installation
 
 1. Clone the repo
