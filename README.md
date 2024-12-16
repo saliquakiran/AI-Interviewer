@@ -135,7 +135,38 @@ Real-time features are implemented using Flask-SocketIO:
 
 ## Testing
 
-To be updated
+The backend system is designed with robust testing:
+
+1. Model Testing:
+- Validates the behavior of all database models.
+- Includes tests for field constraints, default values, relationships, and utility methods.
+
+2. Service Testing:
+- Covers business logic implemented in the services/ package.
+- Tests the functionality of services such as interview creation, question management, response analysis, and AI-powered features.
+
+3. Template Testing:
+- Ensures HTML templates render properly with the expected content.
+- Includes both static elements and dynamic content based on session states and data.
+
+4. API Testing:
+- Tests all RESTful API endpoints for correctness, including authentication, interview management, product handling, and invitation generation.
+- Verifies status codes, response structures, and error handling.
+
+5. WebSocket Testing:
+- Covers real-time features such as connection handling and message synchronization using Flask-SocketIO.
+- Ensures WebSocket events like connect, disconnect, and user_response are handled without errors and trigger appropriate server-side actions.
+
+6. Error Handling Testing:
+- Validates custom error classes and ensures standardized responses are returned for common issues like invalid input, authentication failures, and missing resources.
+
+## Testing Setup
+
+To run the tests:
+
+```bash
+python -m unittest discover -s tests -p "test_*.py"
+```
 
 ## Error Codes
 
