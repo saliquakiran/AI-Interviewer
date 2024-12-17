@@ -66,7 +66,7 @@ class TestExtensions(unittest.TestCase):
         Test that Marshmallow is initialized correctly and can serialize data.
         """
         class TestSchema(ma.Schema):
-            field = ma.fields.String()
+            field = ma.Field()  # Corrected attribute access
 
         schema = TestSchema()
         result = schema.dump({"field": "value"})

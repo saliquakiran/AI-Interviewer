@@ -1,4 +1,3 @@
-# backend/tests/api/services/test_ai_integration/test_websocket.py
 import unittest
 from unittest.mock import patch, MagicMock
 from flask import Flask
@@ -16,6 +15,11 @@ class TestWebSocketHandlers(unittest.TestCase):
         self.app.config['SECRET_KEY'] = 'test-secret-key'
         self.socketio = SocketIO(self.app, cors_allowed_origins="*")
         self.client = self.socketio.test_client(self.app)
+
+        # Register WebSocket event handlers
+        self.socketio.on_event('connect', handle_connect)
+        self.socketio.on_event('disconnect', handle_disconnect)
+        self.socketio.on_event('user_response', handle_user_response)
 
     def test_handle_connect(self):
         """

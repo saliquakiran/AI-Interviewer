@@ -6,7 +6,9 @@ from config import Config
 
 class TestConfig(Config):
     TESTING = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"  # Use an in-memory database for tests
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SECRET_KEY = "test-secret-key" 
+    SERVER_NAME = "localhost"
 
 class BaseTestCase(unittest.TestCase):
     @classmethod
