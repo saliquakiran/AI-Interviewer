@@ -6,7 +6,7 @@ from api.services.auth.routes import login_required
 from .logic import InterviewService, InterviewError
 import logging
 from api.services.product.logic import ProductService, ProductError
-from api.models import Interview, Participant
+from api.models import Interview, Participant, Product
 from api.services.invitation.logic import InvitationService, InvitationError
 
 logger = logging.getLogger(__name__)
@@ -103,6 +103,11 @@ def portal(product_id):
     try:
         product = product_service.get_product(product_id, session['user_id'])
         interviews = interview_service.get_product_interviews(product_id, session['user_id'])
+        
+        # Get statistics for each interview
+        for interview in interviews:
+            interview.stats = interview_service.get_interview_stats(interview.interview_id)
+            
         return render_template('interview/portal.html', 
                              product=product,
                              interviews=interviews)
@@ -121,15 +126,22 @@ def participate(token):
 
         interview = Interview.query.get(invitation.interview_id)
         participant = Participant.query.get(invitation.participant_id)
-
+        
         if not interview or not participant:
             flash('Interview session not found.', 'error')
+            return redirect(url_for('home'))
+            
+        # Get the associated product
+        product = Product.query.get(interview.product_id)
+        if not product:
+            flash('Interview product not found.', 'error')
             return redirect(url_for('home'))
 
         return render_template('interview/participate.html',
                              interview=interview,
                              participant=participant,
-                             invitation=invitation)
+                             invitation=invitation,
+                             product=product)
     except Exception as e:
         logger.error(f"Error accessing interview: {str(e)}")
         flash('Unable to access interview', 'error')

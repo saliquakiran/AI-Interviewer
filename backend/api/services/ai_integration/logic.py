@@ -41,23 +41,28 @@ class AIIntegrationService:
                 logger.error(f"Failed to initialize Gemini: {str(e)}")
                 raise AIIntegrationError("Failed to initialize AI service", code="INIT_ERROR")
             
-    def _generate_response(self, question: str, response: str) -> Dict:
+    def _generate_response(self, question: str, response: str, product_context: Dict = None) -> Dict:
         """Generate AI response using Gemini"""
         try:
             self.initialize_gemini()
             
-            prompt = f"""As an AI interviewer, analyze this response and provide an insightful follow-up question.
+            context = f"""Product: {product_context['name']}
+            Category: {product_context['category']}
+            Description: {product_context['description']}""" if product_context else "This is a user research interview."
+            
+            prompt = f"""As an AI interviewer conducting user research for a specific product, analyze this response and provide an insightful follow-up question.
 
-            Context: This is a user research interview.
+            Context: {context}
             Original Question: {question}
             User's Response: {response}
 
             Generate a response that:
-            1. Acknowledges their answer
-            2. Asks a specific follow-up question
+            1. References specific aspects of the product when acknowledging their answer
+            2. Asks a targeted follow-up question related to the product context
             3. Maintains a professional yet engaging tone
+            4. Avoids repetitive questioning patterns
             
-            Keep the response focused and concise."""
+            Focus on understanding the user's experience and perspective about this specific product."""
 
             ai_response = self.model.generate_content(prompt)
             
@@ -76,7 +81,7 @@ class AIIntegrationService:
                     'timestamp': datetime.utcnow().isoformat()
                 }
             }
-    def process_response(self, interview_id: str, question_text: str, response_text: str, follow_up_count: int = 0) -> Dict:
+    def process_response(self, interview_id: str, question_text: str, response_text: str, follow_up_count: int = 0, product_context: Dict = None) -> Dict:
         """Process user response and generate AI interaction with follow-up tracking."""
         try:
             self.initialize_gemini()
