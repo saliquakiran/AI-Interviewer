@@ -2,6 +2,8 @@
 
 A Flask-based backend service that powers an AI-driven interview platform. This system facilitates automated interviews, user management, and AI-powered analytics. [Demo Video](https://www.loom.com/share/fe7175954d924d62be659587a5b3cf27?sid=6c6ec4b7-d65e-4195-894f-db882ca1d56f)
 
+Deployed app: https://ai-interview.replit.app/
+
 ## Features
 
 - **Authentication System**
