@@ -51,7 +51,7 @@ def configure_websocket(app):
     def handle_disconnect():
         logger.info("Client disconnected from WebSocket")
 
-def create_app():
+def create_app(config_class=Config):
     """Create and configure the Flask application with WebSocket support"""
     app = Flask(__name__,
         template_folder='api/templates',
@@ -59,7 +59,7 @@ def create_app():
     )
     
     # Load configuration
-    app.config.from_object(Config)
+    app.config.from_object(config_class)
     
     # Ensure secret key is set
     if not app.config.get('SECRET_KEY'):
