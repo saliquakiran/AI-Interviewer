@@ -130,11 +130,11 @@ def initialize_database(app):
 # Application initialization
 app = create_app()
 
+# Initialize database tables (for both development and production)
+initialize_database(app)
+
 if __name__ == '__main__':
     try:
-        # Initialize database
-        initialize_database(app)
-        
         # Start the application with SocketIO support
         socketio.run(
             app,
