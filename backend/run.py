@@ -25,7 +25,7 @@ load_dotenv()
 # Create a single SocketIO instance
 socketio = SocketIO(
     cors_allowed_origins="*",
-    async_mode='threading',
+    async_mode='gevent',
     logger=True,
     engineio_logger=True,
     ping_timeout=60,

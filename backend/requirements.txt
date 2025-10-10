@@ -37,4 +37,5 @@ google-auth==2.23.3
 oauthlib==3.2.2
 google-api-python-client==2.108.0
 gunicorn==21.2.0
-eventlet==0.33.3
+gevent==24.2.1
+gevent-websocket==0.10.1
