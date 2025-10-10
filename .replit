@@ -1,0 +1,15 @@
+run = "cd backend && python run.py"
+language = "python3"
+entrypoint = "backend/run.py"
+
+[nix]
+channel = "stable-22_11"
+
+[env]
+PYTHONPATH = "${PYTHONPATH}:${PWD}/backend"
+FLASK_APP = "run.py"
+
+[deployment]
+run = ["sh", "-c", "cd backend && python run.py"]
+deploymentTarget = "cloudrun"
+
