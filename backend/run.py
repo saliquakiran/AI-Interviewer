@@ -22,10 +22,14 @@ logger = logging.getLogger(__name__)
 # Load environment variables
 load_dotenv()
 
+# Determine async mode based on environment
+# Railway uses gevent in production, eventlet for local development
+ASYNC_MODE = os.getenv('SOCKETIO_ASYNC_MODE', 'eventlet')
+
 # Create a single SocketIO instance
 socketio = SocketIO(
     cors_allowed_origins="*",
-    async_mode='gevent',
+    async_mode=ASYNC_MODE,
     logger=True,
     engineio_logger=True,
     ping_timeout=60,
@@ -70,7 +74,15 @@ def create_app(config_class=Config):
         CORS(app, resources={r"/*": {"origins": "*"}})
         db.init_app(app)
         jwt.init_app(app)
-        socketio.init_app(app, message_queue='redis://')
+        
+        # Initialize SocketIO with optional Redis message queue for production
+        redis_url = os.getenv('REDIS_URL')
+        if redis_url:
+            logger.info(f"Initializing SocketIO with Redis message queue")
+            socketio.init_app(app, message_queue=redis_url)
+        else:
+            logger.info("Initializing SocketIO without message queue (local development)")
+            socketio.init_app(app)
         
         # Configure WebSocket
         configure_websocket(app)
